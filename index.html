@@ -24,77 +24,439 @@
 						</div>
 						<div class="content">
 							<div class="inner">
-								<h1>Dimension</h1>
-								<p>A fully responsive site template designed by <a href="https://html5up.net">HTML5 UP</a> and released<br />
-								for free under the <a href="https://html5up.net/license">Creative Commons</a> license.</p>
+								<h1>CARLA mesh reconstruction algorithm</h1>
+								<p>Compositing and Relighting Algorithm <a href="https://github.com/aceydufresne/GoMap.py-Application-using-CARLA-Monocular-Depth-Estimation-Algorithm"></p>
 							</div>
 						</div>
-						<nav>
-							<ul>
-								<li><a href="#intro">Intro</a></li>
-								<li><a href="#work">Work</a></li>
-								<li><a href="#about">About</a></li>
-								<li><a href="#contact">Contact</a></li>
-								<!--<li><a href="#elements">Elements</a></li>-->
-							</ul>
-						</nav>
+							<nav>
+								<ul>
+									<li><a href="#abstract">Abstract</a></li>
+									<li><a href="#setup">Set Up</a></li>
+									<li><a href="#results">Results</a></li>
+									<li><a href="#contact">Contact</a></li>
+								</ul>
+							</nav>
 					</header>
 
 				<!-- Main -->
 					<div id="main">
 
-						<!-- Intro -->
-							<article id="intro">
-								<h2 class="major">Intro</h2>
-								<span class="image main"><img src="images/pic01.jpg" alt="" /></span>
-								<p>Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin aliquam facilisis ante interdum congue. Integer mollis, nisl amet convallis, porttitor magna ullamcorper, amet egestas mauris. Ut magna finibus nisi nec lacinia. Nam maximus erat id euismod egestas. By the way, check out my <a href="#work">awesome work</a>.</p>
-								<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis dapibus rutrum facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Etiam tristique libero eu nibh porttitor fermentum. Nullam venenatis erat id vehicula viverra. Nunc ultrices eros ut ultricies condimentum. Mauris risus lacus, blandit sit amet venenatis non, bibendum vitae dolor. Nunc lorem mauris, fringilla in aliquam at, euismod in lectus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. In non lorem sit amet elit placerat maximus. Pellentesque aliquam maximus risus, vel sed vehicula.</p>
+							<!-- Abstract -->
+							<article id="abstract">
+
+								<h2 class="major">Abstract</h2>
+
+								<p>
+									The goal and aspirations of this research is to find and propose 
+									a new methodology for transforming two-dimensional inputs into 
+									three-dimensional outputs. The scope primarily focuses on 
+									accomplishing this by reducing the amount and feature dimensions 
+									within the encoder, that is to explicitly extract features with 
+									heuristic methods, rather than training some deep learning model 
+									in an effort to optimize speed and memory usage, while maintaining 
+									a comparable accuracy threshold to other model architectures, 
+									focusing primarily on convolutional neural networks.
+								</p>
+
+								<p>
+									The following paper will detail the various methods attempted 
+									and implemented, compare the results acquired from those 
+									architectures, and detail the ongoing research direction this 
+									study is inclined to.
+								</p>
+
+								<p>
+									To accurately judge and understand the following sections we 
+									must dictate the criteria in which we evaluate the current 
+									iteration of the algorithm. First chamfer distance squared is 
+									always used as the distance metric to measure accuracy between 
+									the model’s prediction and the ground truth. Chamfer distance 
+									measures one vector in a point cloud, and compares that vector 
+									to the nearest vector in an opposing point cloud collection. 
+									This is done using the nearest neighbor algorithm, while this 
+									accuracy isn’t perfect, it is a useful benchmark to demonstrate 
+									improvement throughout the different iterations.
+								</p>
+
+								<p>
+									It is important to note, initially we will be evaluating these 
+									metrics for the full pipeline, that is, we will compare the 
+									accuracy of the example transformer model and encoder/classifier, 
+									but as we gear towards the end of the implementation, we will 
+									begin measuring for the encoder alone. This is because at the 
+									beginning it is safe to assume that any improvement to speed, 
+									accuracy or memory use is due to the proposed encoder, as both 
+									the proposed pipeline and the comparison pipeline are using 
+									the same trained transformer model.
+								</p>
+
+								<p>
+									This report uses milliseconds as a metric to measure the speed 
+									capacity of the full algorithmic pipeline, to be specific we 
+									are seeking real time results, which this paper will define 
+									as twenty-four frames per second at the base case, but higher 
+									frames would be preferable. We can convert this, as there is 
+									one-thousand milliseconds in a second, so this means the full 
+									pipeline needs to compile, run, and execute in forty-one 
+									milliseconds.
+								</p>
+
+								<p>
+									The final important metric is the memory usage, which for a 
+									large quantity of this research was measured from the VRAM. 
+									Similar to the other metrics, this will be slightly adjusted 
+									towards the end of the implementation, as the final product 
+									doesn’t use any GPU activity, and in fact will often be tested 
+									on one thread within the CPU.
+								</p>
+
 							</article>
 
 						<!-- Work -->
-							<article id="work">
-								<h2 class="major">Work</h2>
-								<span class="image main"><img src="images/pic02.jpg" alt="" /></span>
-								<p>Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat. Praesent urna nisi, fringila lorem et vehicula lacinia quam. Integer sollicitudin mauris nec lorem luctus ultrices.</p>
-								<p>Nullam et orci eu lorem consequat tincidunt vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus pharetra. Pellentesque condimentum sem. In efficitur ligula tate urna. Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus amet feugiat tempus.</p>
-							</article>
+						<!-- Set Up -->
+						<article id="setup">
+
+							<h2 class="major">Set Up</h2>
+
+							<h3>GoMap.py Application using CARLA Monocular Depth Estimation Algorithm</h3>
+
+							<h3 class="major">Overview</h3>
+
+							<p>
+								GoMap.py is a computer vision and 3D reconstruction research 
+								project built around <strong>CARLA (Compositing And Relighting 
+								Algorithm)</strong>.
+							</p>
+
+							<p>
+								The project aims to reconstruct 3D geometry from monocular 
+								images and video without requiring LiDAR sensors.
+							</p>
+
+							<p>
+								The system combines Python-based deep learning models with 
+								C++ computer vision algorithms to extract image features, 
+								estimate 3D structure, and generate or complete point clouds.
+							</p>
+
+							<hr />
+
+							<h3 class="major">System Requirements</h3>
+
+							<ul>
+								<li><strong>Operating System:</strong> Windows 10/11 or Ubuntu 24.04</li>
+								<li><strong>GPU:</strong> NVIDIA CUDA-compatible GPU recommended</li>
+								<li><strong>Python:</strong> Python 3.12 (model training environment)</li>
+								<li><strong>C++:</strong> C++17 or newer</li>
+								<li><strong>Build Tools:</strong> GCC/G++ or MSYS2 UCRT64</li>
+								<li><strong>GPU Acceleration:</strong> CUDA-compatible PyTorch installation</li>
+							</ul>
+
+							<hr />
+
+							<h3 class="major">Python Dependencies</h3>
+
+							<p>
+								The Python components support dataset preparation, neural 
+								network training, model evaluation, image processing, and 
+								3D reconstruction.
+							</p>
+
+							<h4>Core Libraries</h4>
+
+							<ul>
+								<li><code>numpy</code> — Numerical operations and array processing</li>
+								<li><code>scipy</code> — Scientific computing and spatial algorithms</li>
+								<li><code>torch</code> — Neural network training and inference</li>
+								<li><code>torchvision</code> — Image transformations and pretrained vision encoders</li>
+								<li><code>matplotlib</code> — Training visualization and evaluation</li>
+								<li><code>Pillow</code> — Image loading and manipulation</li>
+								<li><code>tqdm</code> — Training and processing progress indicators</li>
+							</ul>
+
+							<h4>3D Processing and Machine Learning</h4>
+
+							<ul>
+								<li><code>open3d</code> — Point cloud processing and visualization</li>
+								<li><code>trimesh</code> — Mesh loading and geometric processing</li>
+								<li><code>transformers</code> — Transformer-based model components, where applicable</li>
+								<li><code>diffusers</code> — Diffusion-model utilities, where applicable</li>
+								<li><code>sentence-transformers</code> — Embedding-based similarity workflows, where applicable</li>
+							</ul>
+
+							<h4>Point Cloud Training Dependencies</h4>
+
+							<p>Depending on the model configuration:</p>
+
+							<ul>
+								<li><code>torch-geometric</code></li>
+								<li><code>torch-cluster</code></li>
+								<li><code>torch-scatter</code></li>
+								<li><code>torch-sparse</code></li>
+							</ul>
+
+							<p>
+								These packages may require builds compatible with the 
+								installed PyTorch and CUDA versions.
+							</p>
+
+							<h4>Additional Tools</h4>
+
+							<ul>
+								<li><strong>Blender</strong> — Mesh rendering, camera simulation, and raycasting</li>
+								<li><strong>bpy</strong> — Blender's Python API, normally provided by Blender</li>
+								<li><strong>CUDA Toolkit</strong> — GPU compilation support where required by the selected model</li>
+							</ul>
+
+							<hr />
+
+							<h3 class="major">C++ Dependencies</h3>
+
+							<p>
+								The C++ pipeline performs edge detection, graph construction, 
+								geometric function fitting, and feature matching.
+							</p>
+
+							<h4>Required Libraries</h4>
+
+							<ul>
+								<li><strong>OpenCV 5.0</strong> — Image processing and computer vision</li>
+								<li><strong>OpenCV ximgproc</strong> — Skeletonization and thinning</li>
+								<li><strong>nlohmann/json</strong> — JSON serialization and parsing</li>
+								<li><strong>C++17 Standard Library</strong> — Filesystem operations, vectors, variants, algorithms, and other utilities</li>
+							</ul>
+
+							<h4>OpenCV Modules</h4>
+
+							<ul>
+								<li><code>opencv_core</code></li>
+								<li><code>opencv_imgproc</code></li>
+								<li><code>opencv_imgcodecs</code></li>
+								<li><code>opencv_highgui</code></li>
+								<li><code>opencv_ximgproc</code></li>
+							</ul>
+
+							<h4>Development Tools</h4>
+
+							<ul>
+								<li>MSYS2 UCRT64</li>
+								<li>GCC/G++ compiler</li>
+								<li>pkg-config</li>
+								<li>GDB (optional debugging)</li>
+							</ul>
+
+							<hr />
+
+							<h3 class="major">C++ Installation</h3>
+
+							<h4>Windows / MSYS2</h4>
+
+							<p>Open the MSYS2 UCRT64 terminal.</p>
+
+							<p>Install the compiler and required libraries:</p>
+
+							<pre><code>pacman -S --needed \
+						mingw-w64-ucrt-x86_64-gcc \
+						mingw-w64-ucrt-x86_64-opencv \
+						mingw-w64-ucrt-x86_64-nlohmann-json \
+						mingw-w64-ucrt-x86_64-pkgconf \
+						mingw-w64-ucrt-x86_64-gdb</code></pre>
+
+							<p>Verify the OpenCV installation:</p>
+
+							<pre><code>pkg-config --modversion opencv5</code></pre>
+
+							<h4>Compile the Edge Encoder</h4>
+
+							<p>Navigate to the C++ source directory:</p>
+
+							<pre><code>cd "/f/CARLA set/model"</code></pre>
+
+							<p>Compile:</p>
+
+							<pre><code>g++ -std=c++17 edgeEncoder.cpp \
+						-o edgeEncoder.exe \
+						$(pkg-config --cflags --libs opencv5)</code></pre>
+
+							<p>Run:</p>
+
+							<pre><code>./edgeEncoder.exe</code></pre>
+
+							<p>
+								For applications with multiple source files, compile and 
+								link all required <code>.cpp</code> files together.
+							</p>
+
+							<hr />
+
+							<h3 class="major">Python Environment Setup</h3>
+
+							<p>Create a virtual environment:</p>
+
+							<pre><code>python3.12 -m venv hunyuan-env</code></pre>
+
+							<p>Activate it on Ubuntu:</p>
+
+							<pre><code>source hunyuan-env/bin/activate</code></pre>
+
+							<p>Activate it on Windows PowerShell:</p>
+
+							<pre><code>.\hunyuan-env\Scripts\Activate.ps1</code></pre>
+
+							<p>
+								Install a PyTorch build compatible with your NVIDIA driver 
+								and CUDA environment, then install the remaining project 
+								dependencies:
+							</p>
+
+							<pre><code>python -m pip install numpy scipy matplotlib pillow tqdm
+						python -m pip install torchvision open3d trimesh</code></pre>
+
+							<p>
+								Install additional machine learning packages only for the 
+								scripts that require them. PyTorch Geometric extensions 
+								must match the installed PyTorch/CUDA build.
+							</p>
+
+							<hr />
+
+							<h3 class="major">Processing Pipeline</h3>
+
+							<ol>
+								<li>
+									<strong>Image Input:</strong>
+									Load monocular image or video frames.
+								</li>
+
+								<li>
+									<strong>Feature Extraction:</strong>
+									Detect image edges using Sobel filtering and skeletonization.
+								</li>
+
+								<li>
+									<strong>Graph Construction:</strong>
+									Convert connected edge pixels into graph structures and paths.
+								</li>
+
+								<li>
+									<strong>Geometric Encoding:</strong>
+									Approximate contours using linear functions and Bézier curves.
+								</li>
+
+								<li>
+									<strong>Feature Matching:</strong>
+									Compare encoded features with indexed dataset patterns.
+								</li>
+
+								<li>
+									<strong>3D Coordinate Recovery:</strong>
+									Use reference mesh geometry, camera projection, and raycasting 
+									during dataset preparation.
+								</li>
+
+								<li>
+									<strong>Point Cloud Generation:</strong>
+									Predict or reconstruct partial 3D geometry.
+								</li>
+
+								<li>
+									<strong>Point Cloud Completion:</strong>
+									Use learned reconstruction models to infer missing geometry.
+								</li>
+
+								<li>
+									<strong>Texture Reconstruction:</strong>
+									Project visible textures and estimate occluded surface appearance.
+								</li>
+							</ol>
+
+							<hr />
+
+							<h3 class="major">Research Status</h3>
+
+							<p>
+								This project is under active development. Individual model 
+								components, training scripts, and dependencies may change 
+								as experiments progress.
+							</p>
+
+							<p>
+								The goal is to develop a modular monocular 3D reconstruction 
+								pipeline that combines geometric feature encoding with neural 
+								point cloud reconstruction.
+							</p>
+
+						</article>
 
 						<!-- About -->
 							<article id="about">
-								<h2 class="major">About</h2>
+								<h2 class="major">results</h2>
 								<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
 								<p>Lorem ipsum dolor sit amet, consectetur et adipiscing elit. Praesent eleifend dignissim arcu, at eleifend sapien imperdiet ac. Aliquam erat volutpat. Praesent urna nisi, fringila lorem et vehicula lacinia quam. Integer sollicitudin mauris nec lorem luctus ultrices. Aliquam libero et malesuada fames ac ante ipsum primis in faucibus. Cras viverra ligula sit amet ex mollis mattis lorem ipsum dolor sit amet.</p>
 							</article>
 
 						<!-- Contact -->
 							<article id="contact">
+
 								<h2 class="major">Contact</h2>
-								<form method="post" action="#">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
+
+								<h3>Acey Dufresne</h3>
+
+								<p>
+									For questions regarding CARLA, research inquiries,
+									professional opportunities, or potential collaborations,
+									please reach out through the following channels.
+								</p>
+
+								<hr />
+
+								<h3>Email</h3>
+
+								<p>
+									<a href="mailto:aceydufresneschool@gmail.com">
+										aceydufresneschool@gmail.com / acey@dovesnetwork.org
+									</a>
+								</p>
+
+								<h3>GitHub</h3>
+
+								<p>
+									<a href="https://github.com/aceydufresne" target="_blank">
+										github.com/aceydufresne
+									</a>
+								</p>
+
+
+
+								<hr />
+
 								<ul class="icons">
-									<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-									<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-									<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+
+									<li>
+										<a href="mailto:YOUR_EMAIL"
+										class="icon solid fa-envelope">
+											<span class="label">Email</span>
+										</a>
+									</li>
+
+									<li>
+										<a href="https://github.com/aceydufresne"
+										class="icon brands fa-github"
+										target="_blank">
+											<span class="label">GitHub</span>
+										</a>
+									</li>
+
+									<li>
+										<a href="YOUR_LINKEDIN_URL"
+										class="icon brands fa-linkedin"
+										target="_blank">
+											<span class="label">LinkedIn</span>
+										</a>
+									</li>
+
 								</ul>
+
 							</article>
 
 						<!-- Elements -->
@@ -343,20 +705,35 @@ print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
 
 				<!-- Footer -->
 					<footer id="footer">
-						<p class="copyright">&copy; Untitled. Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+						<!--<p class="copyright">&copy; Untitled. Design: <a href="https://html5up.net">HTML5 UP</a>.</p> -->
 					</footer>
 
 			</div>
 
-		<!-- BG -->
-			<div id="bg"></div>
+<!-- BG -->
+<div id="bg">
+    <div id="three-background" aria-hidden="true"></div>
+</div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+<!-- Scripts -->
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+<script src="assets/js/util.js"></script>
+<script src="assets/js/main.js"></script>
 
-	</body>
+<!-- Three.js Dependencies -->
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+}
+</script>
+
+<!-- Custom 3D Background -->
+<script type="module" src="assets/js/background.js"></script>
+
+</body>
 </html>
